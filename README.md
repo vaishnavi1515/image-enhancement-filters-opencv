@@ -65,24 +65,97 @@ Display all filtered images using a grid layout for comparison.
 
 ##  Developed By
 
-- **Name:** ____________________________  
-- **Register No:** ______________________  
+## Name: Arun S
+### Register No: 212224230023 
 
----
+### Smoothing Filters
 
-##  Output
+## Averaging filter 
+```
+import cv2
+import matplotlib.pyplot as plt
+import numpy as np
+image1=cv2.imread("birds.jpeg")
+image2=cv2.cvtColor(image1,cv2.COLOR_BGR2RGB)
+kernel=np.ones((11,11),np.float32)/169
+image3=cv2.filter2D(image2,-1,kernel)
+plt.figure(figsize=(9,9))
+plt.subplot(1,2,1)
+plt.imshow(image2)
+plt.title("Original Image")
+plt.axis("off")
+plt.subplot(1,2,2)
+plt.imshow(image3)
+plt.title("Average Filter Image")
+plt.axis("off")
+plt.show()
+```
+### Weighted averaging
+```
+kernel1=np.array([[1,2,1],[2,4,2],[1,2,1]])/16
+image3=cv2.filter2D(image2,-1,kernel1)
+plt.imshow(image3)
+plt.title("Weighted Average Filter Image")
+plt.axis("off")
+plt.show()
+```
+### Gaussian filter
+```
+gaussian_blur=cv2.GaussianBlur(image2,(33,33),0,0)
+plt.imshow(gaussian_blur)
+plt.title("Gaussian Blur")
+plt.axis("off")
+plt.show()
+```
+### Median filter
+```
+median=cv2.medianBlur(image2,13)
+plt.title("Median Blur")
+plt.axis("off")
+plt.show()
+```
+###  Sharpening Filters
+### Laplacian kernel
+```
+kernel2=np.array([[-1,-1,-1],[2,-2,1],[2,1,-1]])
+image3=cv2.filter2D(image2,-1,kernel2)
+plt.imshow(image3)
+plt.title("Laplacian Kernel")
+plt.axis("off")
+plt.show()
+```
+### Laplacian operator
+```
+laplacian=cv2.Laplacian(image2,cv2.CV_64F)
+plt.imshow(laplacian)
+plt.title("Laplacian Operator")
+plt.axis("off")
+plt.show()
+```
+
+
+###  Output
 
 ### Smoothing Filters
 
 - Averaging filter produces blurred image  
-- Weighted averaging provides smoother result with less distortion  
+<img width="692" height="692" alt="image" src="https://github.com/user-attachments/assets/17268acd-d63d-48a8-b031-db005f921727" />
+
+- Weighted averaging provides smoother result with less distortion
+<img width="250" height="387" alt="image" src="https://github.com/user-attachments/assets/a37fe34d-a9a8-4acd-9689-664f4e12413d" />
+
 - Gaussian filter preserves edges better while reducing noise  
+<img width="167" height="382" alt="image" src="https://github.com/user-attachments/assets/0ffe1cab-6603-444b-b5dd-5d7df8e6d9ba" />
+
 - Median filter removes salt-and-pepper noise effectively  
 
 ###  Sharpening Filters
 
 - Laplacian kernel enhances edges and fine details  
+<img width="187" height="385" alt="image" src="https://github.com/user-attachments/assets/8c3fff14-2b89-4de7-a67f-d6ea632faf0f" />
+
 - Laplacian operator detects edges clearly in grayscale  
+<img width="187" height="380" alt="image" src="https://github.com/user-attachments/assets/0fe1552e-f3da-4c95-b5f9-900f807bf3f1" />
 
 ---
 
